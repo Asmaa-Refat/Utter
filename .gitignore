@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Xcode / SwiftPM
+build/
+build.noindex/
+DerivedData/
+.build/
+.swiftpm/
+*.xcuserstate
+xcuserdata/
+Utter/Utter.xcodeproj/
+
+# Benchmark artifacts
+Utter/bench-audio/*.wav
+!Utter/bench-audio/.gitkeep
+
+Utter/bench-audio/*.m4a

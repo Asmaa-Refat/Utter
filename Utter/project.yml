@@ -1,0 +1,55 @@
+# XcodeGen spec — run `xcodegen generate` in this folder to (re)create Utter.xcodeproj.
+name: Utter
+options:
+  bundleIdPrefix: com.utter
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    # Signing with a stable Apple Development identity keeps macOS privacy permissions
+    # (Accessibility, Input Monitoring, Microphone) granted across rebuilds.
+    DEVELOPMENT_TEAM: 6FSYSMKYRL
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "Apple Development"
+    PROVISIONING_PROFILE_SPECIFIER: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+
+packages:
+  UtterKit:
+    path: Packages/UtterKit
+
+targets:
+  Utter:
+    type: application
+    platform: macOS
+    sources:
+      - path: Utter
+    dependencies:
+      - package: UtterKit
+        product: UtterKit
+    info:
+      path: Utter/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Utter
+        CFBundleName: Utter
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.productivity
+        NSMicrophoneUsageDescription: Utter listens only while you hold the dictation key, and transcribes on this Mac.
+        NSSpeechRecognitionUsageDescription: Utter can use Apple's on-device speech recognizer to turn your voice into text.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.utter.Utter
+        PRODUCT_NAME: Utter
+        # Event taps and cross-app Accessibility do not work inside the App Sandbox.
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS: NO

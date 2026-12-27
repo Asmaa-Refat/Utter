@@ -1,0 +1,1 @@
+Hi Sarah, I just reviewed the design for the new checkout page. The layout looks great, but the payment button should be bigger and the total price needs to be easier to see.
